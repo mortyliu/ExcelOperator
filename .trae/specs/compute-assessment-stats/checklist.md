@@ -1,0 +1,11 @@
+- [x] 项目目录结构已创建（src/excel_opt、src/core、src/common、data/input、data/output）
+- [x] requirements.txt 包含 pandas、openpyxl 依赖
+- [x] reader.py 能正确读取"考核数据详情"工作表，文件缺失或工作表不存在时抛出中文异常
+- [x] statistics.py 按"区办理单位"分组正确计算7项指标：受理总数、回访总数、一次满意、二次满意、三方修正、集中评价、满意数
+- [x] "是否回访"为NaN时正确计入回访总数
+- [x] "是否重办"为NaN时视为"否"，参与一次满意计算；为"是"时参与二次满意计算
+- [x] writer.py 输出带时间戳的Excel文件到 data/output/ 目录
+- [x] 输出目录不存在时自动创建
+- [x] main.py 串联完整流程，包含异常捕获与日志输出
+- [x] 源文件保持只读，不被修改
+- [x] 代码遵循项目规范：snake_case命名、双引号字符串、类型注解、文档注释、4空格缩进

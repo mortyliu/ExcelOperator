@@ -1,0 +1,93 @@
+{
+  "group_column": "区办理单位",
+  "sheet_name": "考核数据详情",
+  "rules": [
+    {
+      "output_name": "受理总数",
+      "stat_type": "conditional_count",
+      "conditions": [
+        {
+          "column": "工单号",
+          "operator": "不为空",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "output_name": "回访总数",
+      "stat_type": "conditional_count",
+      "conditions": [
+        {
+          "column": "是否回访",
+          "operator": "为空",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "output_name": "一次满意",
+      "stat_type": "conditional_count",
+      "conditions": [
+        {
+          "column": "是否重办",
+          "operator": "为空",
+          "value": ""
+        },
+        {
+          "column": "群众满意度",
+          "operator": "属于",
+          "value": "满意，比较满意"
+        }
+      ]
+    },
+    {
+      "output_name": "二次满意",
+      "stat_type": "conditional_count",
+      "conditions": [
+        {
+          "column": "是否重办",
+          "operator": "等于",
+          "value": "是"
+        },
+        {
+          "column": "群众满意度",
+          "operator": "属于",
+          "value": "满意，比较满意"
+        }
+      ]
+    },
+    {
+      "output_name": "三方修正",
+      "stat_type": "conditional_count",
+      "conditions": [
+        {
+          "column": "三方评价满意度",
+          "operator": "属于",
+          "value": "满意，比较满意"
+        }
+      ]
+    },
+    {
+      "output_name": "集中评价",
+      "stat_type": "conditional_count",
+      "conditions": [
+        {
+          "column": "三方评价满意度",
+          "operator": "等于",
+          "value": "（集中评价直通）"
+        }
+      ]
+    },
+    {
+      "output_name": "满意数",
+      "stat_type": "conditional_count",
+      "conditions": [
+        {
+          "column": "最终满意度",
+          "operator": "属于",
+          "value": "满意，比较满意"
+        }
+      ]
+    }
+  ]
+}
